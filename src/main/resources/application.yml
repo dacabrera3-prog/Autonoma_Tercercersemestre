@@ -1,0 +1,23 @@
+server:
+  port: 8081
+  error:
+    include-message: always
+#Configuracion de spring
+spring:
+  #Configuracion de migracion
+  flyway:
+    enabled: true
+    baselineVersion: 1
+    locations:
+      classpath: db/migration
+    sqlMigrationSuffixes: .sql
+    baselineOnMigrate: true
+    sqlMigrationPrefix: V
+    schemas: public
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/proyecto_tercer_semestre}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driverClassName: org.postgresql.Driver
+
