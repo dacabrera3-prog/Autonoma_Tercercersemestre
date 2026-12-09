@@ -15,6 +15,10 @@ class UsersService {
         return usersRepository.findAll()
     }
 
+    fun listIds(): List<Int> {
+        return usersRepository.findAllIds()
+    }
+
     fun save (users: Users): Users {
         return usersRepository.save(users)
     }

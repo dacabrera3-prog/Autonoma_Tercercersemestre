@@ -18,6 +18,11 @@ class UsersController {
         return usersService.list()
     }
 
+    @GetMapping("/ids")
+    fun listIds(): List<Int> {
+        return usersService.listIds()
+    }
+
     @PostMapping
     fun save(@RequestBody users: Users): Users?{
         return usersService.save(users)
